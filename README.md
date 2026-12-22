@@ -1,33 +1,62 @@
-# Grabadora Ligera
+<p align="center">
+  <img src="recursos/logo.svg" width="128" alt="Logo de Grabadora Ligera">
+</p>
 
-Grabadora de pantalla y juegos para Windows 10/11 (64 bits), escrita en C++. Es un solo `.exe`: no necesita FFmpeg, .NET ni instaladores.
+<h1 align="center">Grabadora Ligera</h1>
 
-> En desarrollo. La captura y la codificación todavía se están probando en equipos reales.
+<p align="center">Graba tu pantalla y tus juegos en Windows con un solo <code>.exe</code>, sin instalar nada más.</p>
 
-## Qué hace
+<p align="center">
+  <img src="docs/captura.png" width="720" alt="Ventana de Grabadora Ligera">
+</p>
 
-- Graba a 30, 60 o 120 FPS en MP4 (H.264 o HEVC) y usa la tarjeta gráfica cuando está disponible.
-- Controla por separado el volumen del juego, del resto del equipo y del micrófono, con pistas WAV opcionales.
-- Permite elegir los atajos para iniciar y detener la grabación (de fábrica, F9).
-- Se adapta si la resolución cambia mientras graba, y puede llenar la pantalla con resoluciones estiradas.
-- Puede reducir el tamaño al terminar: compara cuadros con el original y solo lo reemplaza si la diferencia no se aprecia.
+> **En desarrollo.** La captura y la codificación todavía se están probando en equipos reales.
+
+## Funciones
+
+- **Video:** 30, 60 o 120 FPS en MP4 (H.264 o HEVC), con la tarjeta gráfica cuando está disponible.
+- **Sonido:** volumen aparte para el juego, el resto del equipo y el micrófono, con pistas WAV opcionales.
+- **Atajos:** eliges la tecla para iniciar y la tecla para detener. De fábrica, F9 hace las dos cosas.
+- **Resoluciones estiradas:** se adapta si la resolución cambia mientras graba y puede llenar la pantalla.
+- **Menos peso:** puede reducir el video al terminar. Compara cuadros con el original y solo lo reemplaza si la diferencia no se aprecia.
+
+## Uso
+
+1. Abre el juego y elígelo en **Juego abierto** si quieres controlar su volumen aparte.
+2. Pulsa **F9** para empezar y otra vez para terminar.
+3. El video queda en `Videos\Grabadora Ligera`.
+
+Si el video va a tirones, usa la calidad **Ligera** o baja a 30 FPS.
 
 ## Compilar
 
-Necesitas [MinGW-w64](https://www.mingw-w64.org/) con `g++` en el PATH. Ejecuta `compilar.bat` y se creará `GrabadoraLigera.exe`.
+Necesitas Windows 10/11 de 64 bits y [MinGW-w64](https://www.mingw-w64.org/), con `g++` y `windres` en el PATH.
 
-## Archivos
+```bat
+git clone https://github.com/Dzhonkrv/Rec-Tools.git
+cd Rec-Tools
+compilar.bat
+```
 
-| Archivo | Contenido |
-| --- | --- |
-| `main.cpp` | Ventana, controles, atajos y ajustes |
-| `ui.h` | Dibujo con Direct2D y animaciones |
-| `video.h` | Captura de pantalla (DXGI) y codificación (Media Foundation) |
-| `audio.h` | Captura de sonido (WASAPI) |
-| `compresor.h` | Reducción de tamaño y comprobación de calidad |
-| `comun.h` | Utilidades compartidas |
+El programa queda en `build\GrabadoraLigera.exe`.
+
+## Estructura
+
+```text
+Rec-Tools/
+├── src/
+│   ├── main.cpp      Ventana, controles, atajos y ajustes
+│   ├── ui.h          Dibujo con Direct2D y animaciones
+│   ├── video.h       Captura de pantalla (DXGI) y codificación (Media Foundation)
+│   ├── audio.h       Captura de sonido (WASAPI)
+│   ├── compresor.h   Reducción de tamaño y comprobación de calidad
+│   └── comun.h       Utilidades compartidas
+├── recursos/         Logo, icono y datos del .exe
+├── docs/             Imágenes de este documento
+└── compilar.bat
+```
 
 ## Limitaciones
 
 - Si el PC se apaga mientras graba, ese video se pierde.
-- Separar el sonido del juego requiere una versión reciente de Windows; si no se puede, "Equipo" graba todo el sonido.
+- Separar el sonido del juego requiere una versión reciente de Windows. Si no se puede, "Equipo" graba todo el sonido.

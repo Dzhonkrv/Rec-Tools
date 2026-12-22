@@ -818,7 +818,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int mostrar) {
     WNDCLASSW wc = {};
     wc.lpfnWndProc = Proc; wc.hInstance = inst; wc.lpszClassName = L"GrabadoraLigera";
     wc.hCursor = LoadCursorW(nullptr, (LPCWSTR)IDC_ARROW);
-    wc.hIcon = LoadIconW(nullptr, (LPCWSTR)IDI_APPLICATION);
+    wc.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1));   // recursos/app.rc
     RegisterClassW(&wc);
 
     HDC dc = GetDC(nullptr); S = GetDeviceCaps(dc, LOGPIXELSX) / 96.0f; ReleaseDC(nullptr, dc);
